@@ -1,0 +1,32 @@
+hat:
+  kernel:
+    type: hat::kernels::LinearKalmanFilter
+    # type: hat::kernels::ExtendedKalmanFilter
+    # type: hat::kernels::UnscentedKalmanFilter
+    # type: hat::kernels::ParticleFilter
+    # type: hat::kernels::MultiHypothesisKalmanFilter
+
+  robustness: ... # robustness to non-gaussian hypothesis, noise, outliers
+
+  stability: ... # stable numerical solutions
+
+  prediction_models:
+    bicycle_model:
+      type: hat::common2d::BicycleModel
+      system: "bicycle" # (optional)
+
+    landmark_model:
+      type: hat::common2d::StaticObject
+      system:
+        "landmarkX" # necessary to differentiate
+        # from the bicycle state variables
+
+  observation_models:
+    heading_observer:
+      system: "bicycle"
+      type: hat::common2d::Heading
+
+    imu_observer:
+      system:
+
+  ros__parameters:
