@@ -2,6 +2,17 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "conan2",
+      "detail": "Generate conan2",
+      "type": "shell",
+      "command": "conan2 install . --output-folder=build --build=missing",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
       "label": "build",
       "detail": "Build cmake project",
       "type": "shell",
